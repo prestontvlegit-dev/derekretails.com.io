@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derek Retails — Premium Automotive</title>
+<link rel="icon" href="images/logo.png.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --g1:#BF953F;--g2:#FCF6BA;--g3:#B38728;--g4:#FBF5B7;
+  --gold:linear-gradient(135deg,#BF953F,#FCF6BA,#B38728,#FBF5B7);
+  --gs:#C9A84C;--gd:rgba(191,149,63,0.12);--gb:rgba(191,149,63,0.22);
+  --d1:#08080A;--d2:#0E0E12;--d3:#141418;--d4:#1C1C22;--d5:#242430;
+  --tx:#F5F2EC;--mt:#8A8680;
+  --ff:'Cormorant Garamond',serif;--fb:'Inter',sans-serif;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--d1);color:var(--tx);font-family:var(--fb);overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--d1);}
+::-webkit-scrollbar-thumb{background:var(--gs);border-radius:2px;}
+
+/* NAV */
+header{
+  position:fixed;top:0;width:100%;z-index:1000;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 64px;transition:all 0.4s;
+}
+header.sc{
+  background:rgba(8,8,10,0.94);backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--gb);padding:13px 64px;
+}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;}
+.logo img{width:48px;height:48px;object-fit:contain;border-radius:50%;}
+.lw{display:flex;flex-direction:column;line-height:1.1;}
+.lw .ln{
+  font-family:var(--ff);font-size:19px;font-weight:700;letter-spacing:2.5px;
+  background:var(--gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.lw .lt{font-size:9px;letter-spacing:3px;color:var(--mt);text-transform:uppercase;margin-top:2px;}
+nav{display:flex;align-items:center;gap:4px;}
+nav a{
+  color:var(--mt);padding:9px 16px;text-decoration:none;
+  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;border-radius:6px;transition:0.3s;
+}
+nav a:hover{color:var(--gs);}
+.nc{border:1px solid var(--gb) !important;color:var(--gs) !important;margin-left:10px;}
+.nc:hover{background:var(--gd) !important;}
+
+/* HERO */
+.hero{position:relative;height:100vh;min-height:700px;display:flex;align-items:flex-end;overflow:hidden;}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.ho1{position:absolute;inset:0;background:linear-gradient(to right,rgba(8,8,10,0.95) 0%,rgba(8,8,10,0.65) 50%,rgba(8,8,10,0.15) 100%);}
+.ho2{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,10,1) 0%,transparent 45%);}
+.hc{position:relative;z-index:2;padding:0 64px 96px;max-width:800px;}
+.hpre{display:flex;align-items:center;gap:14px;margin-bottom:28px;}
+.hpre::before{content:'';width:44px;height:1px;background:linear-gradient(to right,var(--g1),var(--g2));}
+.hpre span{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gs);}
+.hero h1{
+  font-family:var(--ff);font-size:clamp(56px,7.5vw,100px);
+  font-weight:300;line-height:1.0;margin-bottom:24px;letter-spacing:-1px;
+}
+.hero h1 strong{
+  display:block;font-weight:700;
+  background:var(--gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hs{font-size:15px;color:var(--mt);line-height:1.85;max-width:500px;margin-bottom:44px;font-weight:300;}
+.hb{display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+.bg{
+  display:inline-flex;align-items:center;gap:10px;padding:15px 38px;
+  background:linear-gradient(135deg,var(--g3),var(--g1),var(--g2));
+  color:#060400;font-weight:700;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
+  border:none;cursor:pointer;border-radius:3px;text-decoration:none;transition:0.3s;
+  position:relative;overflow:hidden;
+}
+.bg::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0.2);opacity:0;transition:0.3s;}
+.bg:hover::after{opacity:1;}
+.bgh{
+  display:inline-flex;align-items:center;gap:10px;padding:14px 38px;
+  background:transparent;color:var(--tx);
+  border:1px solid rgba(255,255,255,0.18);
+  font-size:12px;letter-spacing:1.5px;text-transform:uppercase;
+  border-radius:3px;text-decoration:none;transition:0.3s;cursor:pointer;
+}
+.bgh:hover{border-color:var(--gs);color:var(--gs);}
+.hstats{
+  position:absolute;right:64px;bottom:96px;z-index:2;
+  display:flex;flex-direction:column;gap:0;
+  border-left:1px solid var(--gb);padding-left:28px;
+}
+.hs2{padding:10px 0;}
+.hn{
+  font-family:var(--ff);font-size:40px;font-weight:700;line-height:1;
+  background:var(--gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mt);margin-top:4px;}
+
+/* MARQUEE */
+.mq{background:linear-gradient(135deg,var(--g3),var(--g1),var(--g2));padding:14px 0;overflow:hidden;}
+.mq-t{display:flex;animation:mq 28s linear infinite;white-space:nowrap;}
+.mq-t span{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#060400;font-weight:700;padding:0 26px;}
+.mq-t span::after{content:'·';margin-left:26px;}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:110px 64px;}
+.sl{display:flex;align-items:center;gap:14px;margin-bottom:14px;}
+.sl::before{content:'';width:32px;height:1px;background:linear-gradient(to right,var(--g1),var(--g2));}
+.sl span{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gs);}
+.st{font-family:var(--ff);font-size:clamp(34px,5vw,62px);font-weight:300;line-height:1.08;letter-spacing:-0.5px;}
+.st strong{font-weight:700;}
+
+/* CARS */
+#cars{background:var(--d2);padding-bottom:130px;}
+.ih{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:52px;flex-wrap:wrap;gap:24px;}
+.flt{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap;}
+.fb2{
+  padding:8px 22px;border-radius:40px;font-size:11px;letter-spacing:1px;text-transform:uppercase;
+  cursor:pointer;border:1px solid var(--gb);background:transparent;color:var(--mt);transition:0.25s;font-family:var(--fb);
+}
+.fb2:hover,.fb2.on{border-color:var(--gs);color:var(--gs);background:var(--gd);}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;}
+.cc{position:relative;overflow:hidden;aspect-ratio:3/4;cursor:pointer;background:var(--d3);}
+.cc img{width:100%;height:100%;object-fit:cover;transition:transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);display:block;}
+.cc:hover img{transform:scale(1.09);}
+.cco{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,10,0.97) 0%,rgba(8,8,10,0.35) 55%,transparent 100%);transition:0.4s;}
+.cc:hover .cco{background:linear-gradient(to top,rgba(8,8,10,0.99) 0%,rgba(8,8,10,0.6) 65%,rgba(8,8,10,0.1) 100%);}
+.cb{position:absolute;top:16px;left:16px;z-index:2;background:linear-gradient(135deg,var(--g3),var(--g1));color:#060400;font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;border-radius:2px;}
+.ci{position:absolute;bottom:0;left:0;right:0;z-index:2;padding:28px 22px;transform:translateY(56px);transition:0.4s cubic-bezier(0.25,0.46,0.45,0.94);}
+.cc:hover .ci{transform:translateY(0);}
+.cn{font-family:var(--ff);font-size:23px;font-weight:600;color:var(--tx);margin-bottom:4px;}
+.csp{font-size:11px;color:var(--mt);letter-spacing:0.5px;margin-bottom:12px;}
+.cp{font-family:var(--ff);font-size:30px;font-weight:700;background:var(--gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;margin-bottom:14px;}
+.cbtn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;background:var(--gd);border:1px solid var(--gb);border-radius:3px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--gs);transition:0.3s;}
+.cc:hover .cbtn{background:var(--gs);color:var(--d1);border-color:var(--gs);}
+
+/* WHY */
+#why{background:var(--d1);}
+.wi{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;}
+.wis{position:relative;}
+.wim{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px;display:block;}
+.wia{position:absolute;bottom:-28px;right:-28px;width:52%;aspect-ratio:1;object-fit:cover;border-radius:3px;border:6px solid var(--d1);}
+.wgb{position:absolute;top:36px;right:-24px;background:linear-gradient(135deg,var(--g3),var(--g1));padding:22px 26px;border-radius:3px;text-align:center;}
+.wgb .wn{font-family:var(--ff);font-size:44px;font-weight:700;color:var(--d1);line-height:1;}
+.wgb .wl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(0,0,0,0.55);margin-top:3px;}
+.wfs{margin-top:44px;}
+.wf{display:flex;gap:18px;padding:22px 0;border-bottom:1px solid var(--gb);align-items:flex-start;}
+.wf:first-child{border-top:1px solid var(--gb);}
+.wi2{width:44px;height:44px;flex-shrink:0;background:var(--gd);border:1px solid var(--gb);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-top:2px;}
+.wf h4{font-size:15px;font-weight:600;margin-bottom:5px;}
+.wf p{font-size:13px;color:var(--mt);line-height:1.65;}
+
+/* REVIEWS */
+#reviews{background:var(--d2);}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:60px;}
+.rv{background:var(--d3);padding:38px 34px;border-top:2px solid transparent;transition:0.3s;}
+.rv:hover{border-top-color:var(--gs);background:var(--d4);}
+.rvs{display:flex;gap:3px;margin-bottom:18px;}
+.rvs span{font-size:14px;background:var(--gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.rv p{font-family:var(--ff);font-size:17px;line-height:1.8;color:var(--tx);font-weight:300;margin-bottom:26px;font-style:italic;}
+.rvp{display:flex;align-items:center;gap:13px;}
+.rva{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--g3),var(--g1));display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--d1);flex-shrink:0;}
+.rvn{font-size:14px;font-weight:600;}
+.rvl{font-size:12px;color:var(--mt);margin-top:2px;}
+
+/* ABOUT */
+#about{background:var(--d1);}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.at p{font-size:15px;color:var(--mt);line-height:1.85;margin-top:18px;}
+.acs{margin-top:34px;}
+.ac{display:flex;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid var(--gb);font-size:14px;color:var(--tx);}
+.ac::before{content:'';width:22px;height:1px;flex-shrink:0;background:linear-gradient(to right,var(--g1),var(--g2));}
+.ai{position:relative;}
+.aim{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px;display:block;}
+.aq{
+  position:absolute;bottom:28px;left:-28px;right:28px;
+  background:rgba(8,8,10,0.93);backdrop-filter:blur(16px);
+  border:1px solid var(--gb);border-left:3px solid var(--gs);
+  padding:22px 26px;border-radius:3px;
+}
+.aq p{font-family:var(--ff);font-size:17px;color:var(--tx);font-style:italic;line-height:1.6;}
+.aq span{font-size:11px;color:var(--mt);margin-top:8px;display:block;letter-spacing:1px;}
+
+/* CONTACT */
+#contact{background:var(--d2);}
+.cog{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:start;}
+.cch{margin-top:36px;display:flex;flex-direction:column;gap:2px;}
+.ch{display:flex;align-items:center;gap:18px;padding:20px 22px;background:var(--d3);text-decoration:none;color:var(--tx);border-left:2px solid transparent;transition:0.3s;}
+.ch:hover{background:var(--d4);border-left-color:var(--gs);}
+.chi{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;}
+.wa .chi{background:rgba(37,211,102,0.1);}
+.tg .chi{background:rgba(44,165,224,0.1);}
+.fb3 .chi{background:rgba(24,119,242,0.1);}
+.em .chi{background:rgba(234,67,53,0.1);}
+.cht{font-size:14px;font-weight:600;}
+.chs{font-size:12px;color:var(--mt);margin-top:2px;}
+.cha{margin-left:auto;color:var(--mt);font-size:18px;transition:0.3s;}
+.ch:hover .cha{color:var(--gs);transform:translateX(4px);}
+.cf{background:var(--d3);border:1px solid var(--gb);border-top:2px solid var(--gs);padding:44px;border-radius:3px;}
+.cft{font-family:var(--ff);font-size:30px;font-weight:600;margin-bottom:6px;}
+.cfs{font-size:13px;color:var(--mt);margin-bottom:30px;}
+.fg{margin-bottom:18px;}
+.fg label{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mt);margin-bottom:8px;}
+.fg input,.fg select,.fg textarea{
+  width:100%;padding:13px 15px;background:var(--d4);
+  border:1px solid var(--gb);border-radius:3px;
+  color:var(--tx);font-size:14px;font-family:var(--fb);
+  outline:none;transition:border-color 0.25s;appearance:none;
+}
+.fg select option{background:var(--d4);}
+.fg textarea{resize:vertical;min-height:90px;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gs);}
+.fgr{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.csub{
+  width:100%;padding:15px;
+  background:linear-gradient(135deg,var(--g3),var(--g1),var(--g2));
+  color:#060400;border:none;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
+  border-radius:3px;cursor:pointer;transition:0.3s;margin-top:4px;font-family:var(--fb);
+}
+.csub:hover{opacity:0.9;transform:translateY(-1px);}
+
+/* FOOTER */
+footer{background:var(--d1);border-top:1px solid var(--gb);padding:64px;}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.fl2 img{width:54px;height:54px;object-fit:contain;border-radius:50%;margin-bottom:14px;}
+.fb4{font-family:var(--ff);font-size:22px;font-weight:700;background:var(--gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:2.5px;margin-bottom:4px;}
+.flt2{font-size:11px;color:var(--mt);letter-spacing:2px;margin-bottom:18px;}
+.fd{font-size:13px;color:var(--mt);line-height:1.75;max-width:280px;}
+.fc2 h4{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gs);margin-bottom:20px;}
+.fc2 a{display:block;font-size:13px;color:var(--mt);text-decoration:none;margin-bottom:10px;transition:0.2s;}
+.fc2 a:hover{color:var(--gs);}
+.fb5{display:flex;justify-content:space-between;align-items:center;padding-top:28px;border-top:1px solid var(--gb);flex-wrap:wrap;gap:14px;}
+.fcp{font-size:12px;color:var(--mt);}
+.fsc{display:flex;gap:10px;}
+.fsc a{width:36px;height:36px;border-radius:50%;border:1px solid var(--gb);display:flex;align-items:center;justify-content:center;font-size:14px;text-decoration:none;transition:0.25s;}
+.fsc a:hover{border-color:var(--gs);background:var(--gd);}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.88);backdrop-filter:blur(18px);display:none;align-items:center;justify-content:center;padding:20px;}
+.modal.open{display:flex;}
+.mb{background:var(--d3);border:1px solid var(--gb);border-top:2px solid var(--gs);width:100%;max-width:460px;padding:40px;border-radius:3px;position:relative;animation:mo 0.35s cubic-bezier(0.34,1.56,0.64,1);}
+@keyframes mo{from{transform:scale(0.88) translateY(20px);opacity:0}to{transform:scale(1);opacity:1}}
+.mc{position:absolute;top:14px;right:14px;width:32px;height:32px;border-radius:50%;background:var(--d4);border:1px solid var(--gb);color:var(--mt);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:0.2s;}
+.mc:hover{color:var(--gs);border-color:var(--gs);}
+.mt2{display:inline-block;background:var(--gd);color:var(--gs);font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:5px 13px;border-radius:2px;border:1px solid var(--gb);margin-bottom:14px;}
+.mn{font-family:var(--ff);font-size:32px;font-weight:700;margin-bottom:4px;}
+.mp{font-family:var(--ff);font-size:26px;font-weight:700;background:var(--gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;margin-bottom:26px;}
+.md{height:1px;background:var(--gb);margin:0 -40px 26px;}
+.mas{display:flex;flex-direction:column;gap:10px;}
+.ma{display:flex;align-items:center;gap:15px;padding:15px 18px;background:var(--d4);border:1px solid var(--gb);border-radius:3px;text-decoration:none;color:var(--tx);transition:0.25s;}
+.ma:hover{border-color:var(--gs);transform:translateX(4px);}
+.mai{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.ma.mwa .mai{background:rgba(37,211,102,0.12);}
+.ma.mtg .mai{background:rgba(44,165,224,0.12);}
+.ma.mem .mai{background:rgba(234,67,53,0.12);}
+.mal{font-weight:600;font-size:14px;}
+.mas2{font-size:12px;color:var(--mt);margin-top:2px;}
+.maar{margin-left:auto;color:var(--mt);transition:0.25s;}
+.ma:hover .maar{color:var(--gs);transform:translateX(4px);}
+
+/* FLOATERS */
+.fls{position:fixed;bottom:28px;right:28px;z-index:9999;display:flex;flex-direction:column;gap:10px;}
+.fl3{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;text-decoration:none;transition:0.3s;box-shadow:0 4px 20px rgba(0,0,0,0.5);border:1px solid transparent;}
+.fl3:hover{transform:scale(1.12) translateY(-2px);}
+.wa2{background:#25D366;color:#fff;}
+.wa2:hover{box-shadow:0 8px 30px rgba(37,211,102,0.45);}
+.tg2{background:#2CA5E0;color:#fff;}
+.tg2:hover{box-shadow:0 8px 30px rgba(44,165,224,0.45);}
+.up{background:var(--d4);color:var(--gs);border-color:var(--gb);}
+.up:hover{background:var(--gd);}
+.toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--d3);border:1px solid var(--gs);color:var(--gs);padding:12px 28px;border-radius:3px;font-size:13px;letter-spacing:0.5px;opacity:0;transition:0.35s;pointer-events:none;z-index:99999;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@media(max-width:1100px){
+  .wi,.ag,.cog{grid-template-columns:1fr;gap:50px;}
+  .ft{grid-template-columns:1fr 1fr;}
+  .rg{grid-template-columns:1fr;}
+  .cg{grid-template-columns:repeat(2,1fr);}
+  .wia,.wgb{display:none;}
+}
+@media(max-width:760px){
+  header,.header.sc{padding:13px 20px !important;}
+  section{padding:70px 20px;}
+  footer{padding:40px 20px;}
+  .hc{padding:0 20px 72px;}
+  .hstats{display:none;}
+  .ft{grid-template-columns:1fr;}
+  nav a:not(.nc){display:none;}
+  .fgr{grid-template-columns:1fr;}
+  .cf{padding:28px 20px;}
+}
+@media(max-width:500px){.cg{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <a class="logo" href="#home">
+    <img src="images/logo.png.jpg" alt="#">
+   <div class="lw">
+      <span class="ln">DEREK RETAILS</span>
+      <span class="lt">Quality · Trust · Value</span>
+    </div>
+  </a>
+  <nav>
+    <a href="#cars">Inventory</a>
+    <a href="#why">About</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact" class="nc">Contact</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+ 
+  <video src="images/hero.mp4.mp4" autoplay muted loop playsinline></video>
+
+
+  <div class="ho1"></div>
+  <div class="ho2"></div>
+  <div class="hc">
+    <div class="hpre"><span>Premium Automotive · Nigeria</span></div>
+    <h1>Drive With<strong>Excellence.</strong></h1>
+    <p class="hs">Carefully sourced, fully inspected luxury vehicles for buyers who refuse to compromise. Transparent pricing. Zero guesswork.</p>
+    <div class="hb">
+      <a href="#cars" class="bg">View Inventory</a>
+      <a href="#contact" class="bgh">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hstats">
+    <div class="hs2"><div class="hn">200+</div><div class="hl">Cars Sold</div></div>
+    <div class="hs2"><div class="hn">5.0</div><div class="hl">Avg Rating</div></div>
+    <div class="hs2"><div class="hn">3 Yrs</div><div class="hl">Trusted</div></div>
+  </div>
+</section>
+
+<div class="mq">
+  <div class="mq-t">
+    <span>BMW</span><span>Mercedes-Benz</span><span>Lexus</span><span>Range Rover</span><span>Toyota</span><span>Honda</span><span>Porsche</span><span>Audi</span><span>Derek Retails</span><span>Premium Quality</span><span>Trusted Dealer</span>
+    <span>BMW</span><span>Mercedes-Benz</span><span>Lexus</span><span>Range Rover</span><span>Toyota</span><span>Honda</span><span>Porsche</span><span>Audi</span><span>Derek Retails</span><span>Premium Quality</span><span>Trusted Dealer</span>
+  </div>
+</div>
+
+<section id="cars">
+  <div class="ih">
+    <div>
+      <div class="sl"><span>Our Fleet</span></div>
+      <h2 class="st">Available <strong>Vehicles</strong></h2>
+      <div class="flt">
+        <button class="fb2 on" onclick="fc('all',this)">All Vehicles</button>
+        <button class="fb2" onclick="fc('luxury',this)">Luxury</button>
+        <button class="fb2" onclick="fc('suv',this)">SUV</button>
+        <button class="fb2" onclick="fc('sedan',this)">Sedan</button>
+      </div>
+    </div>
+    <a href="#contact" class="bgh">Request a Car</a>
+  </div>
+  <div class="cg" id="cg">
+    <div class="cc" data-cat="luxury sedan" onclick="openModal('BMW 5 Series','$18,000')">
+      <span class="cb">Featured</span>
+      <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=600&q=85" alt="BMW 5 Series" loading="lazy">
+      <div class="cco"></div>
+      <div class="ci"><div class="cn">BMW 5 Series</div><div class="csp">2020 · Petrol · Sedan</div><span class="cp">$18,000</span><div class="cbtn">Enquire</div></div>
+    </div>
+    <div class="cc" data-cat="luxury sedan" onclick="openModal('Mercedes-Benz C300','$22,000')">
+      <span class="cb">Hot Deal</span>
+      <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=600&q=85" alt="Mercedes C300" loading="lazy">
+      <div class="cco"></div>
+      <div class="ci"><div class="cn">Mercedes-Benz C300</div><div class="csp">2021 · Petrol · Sedan</div><span class="cp">$22,000</span><div class="cbtn">Enquire</div></div>
+    </div>
+    <div class="cc" data-cat="luxury suv" onclick="openModal('Lexus RX350','$25,000')">
+      <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=85" alt="Lexus RX350" loading="lazy">
+      <div class="cco"></div>
+      <div class="ci"><div class="cn">Lexus RX350</div><div class="csp">2022 · Petrol · SUV</div><span class="cp">$25,000</span><div class="cbtn">Enquire</div></div>
+    </div>
+    <div class="cc" data-cat="sedan" onclick="openModal('Toyota Camry','$15,000')">
+      <img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=600&q=85" alt="Toyota Camry" loading="lazy">
+      <div class="cco"></div>
+      <div class="ci"><div class="cn">Toyota Camry</div><div class="csp">2019 · Petrol · Sedan</div><span class="cp">$15,000</span><div class="cbtn">Enquire</div></div>
+    </div>
+    <div class="cc" data-cat="luxury suv" onclick="openModal('Range Rover Velar','$45,000')">
+      <span class="cb">Premium</span>
+      <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&q=85" alt="Range Rover Velar" loading="lazy">
+      <div class="cco"></div>
+      <div class="ci"><div class="cn">Range Rover Velar</div><div class="csp">2022 · Diesel · SUV</div><span class="cp">$45,000</span><div class="cbtn">Enquire</div></div>
+    </div>
+    <div class="cc" data-cat="sedan" onclick="openModal('Honda Accord','$14,000')">
+      <img src="https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?w=600&q=85" alt="Honda Accord" loading="lazy">
+      <div class="cco"></div>
+      <div class="ci"><div class="cn">Honda Accord</div><div class="csp">2020 · Petrol · Sedan</div><span class="cp">$14,000</span><div class="cbtn">Enquire</div></div>
+    </div>
+    <div class="cc" data-cat="suv" onclick="openModal('Toyota Prado','$35,000')">
+      <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&q=85" alt="Toyota Prado" loading="lazy">
+      <div class="cco"></div>
+      <div class="ci"><div class="cn">Toyota Prado</div><div class="csp">2021 · Diesel · SUV</div><span class="cp">$35,000</span><div class="cbtn">Enquire</div></div>
+    </div>
+    <div class="cc" data-cat="luxury sedan" onclick="openModal('Lexus ES350','$28,000')">
+      <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=600&q=85" alt="Lexus ES350" loading="lazy">
+      <div class="cco"></div>
+      <div class="ci"><div class="cn">Lexus ES350</div><div class="csp">2022 · Petrol · Sedan</div><span class="cp">$28,000</span><div class="cbtn">Enquire</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wi">
+    <div class="wis">
+      <img class="wim" src="https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=700&q=85" alt="Premium Car">
+      <img class="wia" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400&q=85" alt="Car Detail">
+      <div class="wgb"><div class="wn">200+</div><div class="wl">Happy Buyers</div></div>
+    </div>
+    <div>
+      <div class="sl"><span>Why Choose Us</span></div>
+      <h2 class="st">Built on <strong>Trust</strong></h2>
+      <div class="wfs">
+        <div class="wf"><div class="wi2"><!-- inspect --><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><div><h4>Multi-Point Inspection</h4><p>Every vehicle is thoroughly checked before listing — engine, chassis, electrics, and history. No surprises.</p></div></div>
+        <div class="wf"><div class="wi2"><!-- diamond --><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 9 12 22 2 9"/></svg></div><div><h4>Transparent Pricing</h4><p>Fair, honest prices with zero hidden fees. What you see is exactly what you pay — always open to discussion.</p></div></div>
+        <div class="wf"><div class="wi2"><!-- docs --><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div><div><h4>Complete Documentation</h4><p>All vehicles come with clean, verifiable papers. Ownership history and roadworthiness included.</p></div></div>
+        <div class="wf"><div class="wi2"><!-- truck --><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><h4>Delivery & Test Drives</h4><p>Schedule a test drive at your convenience, or let us deliver directly to your location within Lagos.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="sl"><span>Testimonials</span></div>
+  <h2 class="st">What Our <strong>Buyers Say</strong></h2>
+  <div class="rg">
+    <div class="rv">
+      <div class="rvs"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p>"Got my Lexus RX350 and the experience was flawless. No hidden charges, car was exactly as described. Best dealer in Lagos."</p>
+      <div class="rvp"><div class="rva">AO</div><div><div class="rvn">Adewale Okonkwo</div><div class="rvl">Lagos Island · Verified Buyer</div></div></div>
+    </div>
+    <div class="rv">
+      <div class="rvs"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p>"Derek was patient, honest, and helped me find exactly the right car for my budget. My Mercedes has been perfect."</p>
+      <div class="rvp"><div class="rva">CN</div><div><div class="rvn">Chioma Nwosu</div><div class="rvl">Abuja · Verified Buyer</div></div></div>
+    </div>
+    <div class="rv">
+      <div class="rvs"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+      <p>"Second car bought from Derek Retails. The consistency in quality and trust is unmatched. Papers clean, delivery fast."</p>
+      <div class="rvp"><div class="rva">KA</div><div><div class="rvn">Kunle Adeyemi</div><div class="rvl">Victoria Island · Repeat Buyer</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="ag">
+    <div class="at">
+      <div class="sl"><span>Our Story</span></div>
+      <h2 class="st">Driven by <strong>Integrity</strong></h2>
+      <p>Derek Retails was built on one belief — buying a quality car in Nigeria should never be a gamble. No shady deals. No doctored papers. No regrets.</p>
+      <p>We started small, with a handful of vehicles and a reputation built entirely on referrals. Today, over 200 satisfied buyers across Nigeria trust us with their biggest purchases.</p>
+      <div class="acs">
+        <div class="ac">Personally sourced and inspected by Derek</div>
+        <div class="ac">Clean ownership history on every vehicle</div>
+        <div class="ac">Test drives available by appointment</div>
+        <div class="ac">Financing guidance and swap deals considered</div>
+        <div class="ac">After-sale support and assistance included</div>
+      </div>
+    </div>
+    <div class="ai">
+      <img class="aim" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700&q=85" alt="Derek Retails">
+      <div class="aq">
+        <p>"Every car I sell, I sell with my name on it. That's the standard."</p>
+        <span>— Derek, Founder</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="cog">
+    <div>
+      <div class="sl"><span>Contact Us</span></div>
+      <h2 class="st">Let's Find Your <strong>Car</strong></h2>
+      <p style="color:var(--mt);margin-top:16px;font-size:15px;line-height:1.85;">Seen something you like? Have a specific car in mind? Reach out — we respond fast and don't waste your time.</p>
+      <div class="cch">
+        <a href="https://wa.me/2349044769954" target="_blank" class="ch wa"><div class="chi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><div class="cht">WhatsApp</div><div class="chs"></div></div><span class="cha"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
+        <a href="https://t.me/derek_retails" target="_blank" class="ch tg"><div class="chi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div><div><div class="cht">Telegram</div><div class="chs"></div></div><span class="cha"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
+        <a href="https://facebook.com/derekretails" target="_blank" class="ch fb3"><div class="chi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></div><div><div class="cht">Facebook</div><div class="chs"></div></div><span class="cha"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
+        <a href="mailto:derekretails@gmail.com" class="ch em"><div class="chi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="cht">Email</div><div class="chs"></div></div><span class="cha"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
+      </div>
+    </div>
+    <div class="cf">
+      <div class="cft">Send an Enquiry</div>
+      <div class="cfs">We'll reply within the hour. No spam, ever.</div>
+      <div class="fgr">
+        <div class="fg"><label>Full Name</label><input type="text" placeholder="John Doe" id="fn"></div>
+        <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+234 800 000 0000" id="fp"></div>
+      </div>
+      <div class="fg">
+        <label>Vehicle of Interest</label>
+        <select id="fcar">
+          <option value="">Select a vehicle...</option>
+          <option>BMW 5 Series — $18,000</option>
+          <option>Mercedes-Benz C300 — $22,000</option>
+          <option>Lexus RX350 — $25,000</option>
+          <option>Toyota Camry — $15,000</option>
+          <option>Range Rover Velar — $45,000</option>
+          <option>Honda Accord — $14,000</option>
+          <option>Toyota Prado — $35,000</option>
+          <option>Lexus ES350 — $28,000</option>
+          <option>Other / Specific Request</option>
+        </select>
+      </div>
+      <div class="fg"><label>Message</label><textarea placeholder="Budget range, preferred colour, any specific questions..." id="fmsg"></textarea></div>
+      <button class="csub" onclick="submitForm()">Send via WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft">
+    <div>
+      <div class="fl2"><img src="logo.png.jpg" alt=""></div>
+      <div class="fb4">DEREK RETAILS</div>
+      <div class="flt2">Quality · Trust · Value</div>
+      <p class="fd">Premium automotive dealership serving buyers across Nigeria. Every vehicle personally inspected and transparently priced.</p>
+    </div>
+    <div class="fc2"><h4>Inventory</h4><a href="#cars">All Vehicles</a><a href="#cars">Luxury Cars</a><a href="#cars">SUVs</a><a href="#cars">Sedans</a></div>
+    <div class="fc2"><h4>Company</h4><a href="#why">Why Us</a><a href="#about">Our Story</a><a href="#reviews">Reviews</a></div>
+    <div class="fc2"><h4>Contact</h4><a href="https://wa.me/2349044769954" target="_blank">WhatsApp</a><a href="https://t.me/derek_retails" target="_blank">Telegram</a><a href="mailto:derekretails@gmail.com">Email Us</a></div>
+  </div>
+  <div class="fb5">
+    <span class="fcp">© 2023 Derek Retails. All rights reserved. Lagos, Nigeria.</span>
+    <div class="fsc">
+      <a href="https://wa.me/2349044769954" target="_blank"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
+      <a href="https://t.me/derek_retails" target="_blank"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></a>
+      <a href="https://facebook.com/derekretails" target="_blank"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+      <a href="mailto:derekretails@gmail.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="modal" onclick="bgc(event)">
+  <div class="mb">
+    <button class="mc" onclick="closeModal()">&#x2715;</button>
+    <span class="mt2">Available Now</span>
+    <div class="mn" id="mname"></div>
+    <span class="mp" id="mprice"></span>
+    <div class="md"></div>
+    <div class="mas">
+      <a id="mwa" target="_blank" class="ma mwa"><div class="mai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><div class="mal">WhatsApp</div><div class="mas2">Chat with Derek directly</div></div><span class="maar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
+      <a id="mtg" target="_blank" class="ma mtg"><div class="mai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></div><div><div class="mal">Telegram</div><div class="mas2">Message on Telegram</div></div><span class="maar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
+      <a id="mem" class="ma mem"><div class="mai"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="mal">Email</div><div class="mas2">Send a detailed enquiry</div></div><span class="maar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Enquiry sent via WhatsApp</div>
+
+<div class="fls">
+  <a href="https://wa.me/2349044769954" target="_blank" class="fl3 wa2" title="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
+  <a href="https://t.me/derek_retails" target="_blank" class="fl3 tg2" title="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></a>
+  <a href="#home" class="fl3 up" title="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></a>
+</div>
+
+<script>
+const WA="2349044769954",TG="https://t.me/derek_retails",EM="derekretails@gmail.com";
+window.addEventListener('scroll',()=>{document.getElementById('hdr').classList.toggle('sc',scrollY>60);});
+function openModal(car,price){
+  document.getElementById('mname').textContent=car;
+  document.getElementById('mprice').textContent=price;
+  const m=encodeURIComponent(`Hi Derek! I'm interested in the ${car} (${price}). Please send more details.`);
+  document.getElementById('mwa').href=`https://wa.me/${WA}?text=${m}`;
+  document.getElementById('mtg').href=TG;
+  document.getElementById('mem').href=`mailto:${EM}?subject=Enquiry: ${car}&body=Hi Derek, I am interested in the ${car} (${price}).`;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow='';}
+function bgc(e){if(e.target.id==='modal')closeModal();}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+function fc(cat,btn){
+  document.querySelectorAll('.fb2').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.cc').forEach(c=>{c.style.display=(cat==='all'||c.dataset.cat.includes(cat))?'':'none';});
+}
+function submitForm(){
+  const n=document.getElementById('fn').value.trim();
+  const p=document.getElementById('fp').value.trim();
+  const c=document.getElementById('fcar').value;
+  const m=document.getElementById('fmsg').value.trim();
+  if(!n||!p){alert('Please enter your name and phone number.');return;}
+  let t=`Hi Derek! My name is ${n} (${p}).`;
+  if(c)t+=` I'm interested in: ${c}.`;
+  if(m)t+=` ${m}`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`,'_blank');
+  const toast=document.getElementById('toast');
+  toast.classList.add('show');
+  setTimeout(()=>toast.classList.remove('show'),3500);
+}
+</script>
+</body>
+</html>
